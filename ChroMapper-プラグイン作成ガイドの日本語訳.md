@@ -1,7 +1,7 @@
 オリジナル
 - https://github.com/Caeden117/ChroMapper/blob/master/PLUGINS.md
 
-# プラグインガイド
+# プラグイン作成ガイド
 
 ChroMapper には、基本的なプラグインローダーが含まれており、ディレクトリのルートにある `Plugins` フォルダからプラグインをロードすることができます。
 
