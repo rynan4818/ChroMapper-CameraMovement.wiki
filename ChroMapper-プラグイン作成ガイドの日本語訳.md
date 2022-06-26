@@ -51,8 +51,10 @@ ExtensionButton button = ExtensionButtons.AddButton(iconSprite, "This is the too
 ```
 AddButton は `ExtensionButton` を返します。これは、登録した後にボタンのプロパティを変更したい場合に使用します。
 
-## Requirement Checks(要件チェック)
-ChroMapper `0.7.386`で、マップの要件と提案のための新しいモジュールシステムが追加されました。この新しいシステムにより、外部プラグインは、マップが特定のMODや機能を提案したり、要求したりするための独自のチェックを登録することができるようになりました。
+## Requirement Checks
+ChroMapper `0.7.386`で、譜面の`_requirements`と`_suggestions`を設定するための新しいモジュールシステムが追加されました。この新しいシステムにより、外部プラグインは、譜面が特定のMODや機能を提案したり、要求したりするための独自のRequirementチェックを登録することができるようになりました。
+
+※要するに、譜面の`info.dat`の`_difficultyBeatmaps : [{"_customData" : {"_requirements" : []},{"_suggestions" : []}}]`を設定するための機能
 
 現在、ChroMapperには、以下のMODのための6つの要件チェックが組み込まれています:
 - Chroma 2.0
@@ -62,8 +64,8 @@ ChroMapper `0.7.386`で、マップの要件と提案のための新しいモジ
 - Cinema
 - Sound Extensions
 
-### Custom Requirement Checks(カスタム要件チェック)
-独自の要件チェックを作成するには、ChroMapperの抽象クラスであるRequirementCheckを継承したC#のクラスファイルを新規に作成し、必要なものを実装してください。
+### Custom Requirement Checks
+独自のRequirementチェックを作成するには、ChroMapperの抽象クラスである`RequirementCheck`を継承したC#のクラスファイルを新規に作成し、必要なものを実装してください。
 
 ```csharp
 public class MyCustomModCheck : RequirementCheck
@@ -76,7 +78,7 @@ public class MyCustomModCheck : RequirementCheck
     }
 }
 ```
-ChroMapper に要件チェックを登録するには、静的メソッド `RequirementCheck.RegisterRequirement` を呼び出し、そのインスタンスをカスタム要件チェックに渡します。
+ChroMapper にRequirementチェックを登録するには、静的メソッド `RequirementCheck.RegisterRequirement` を呼び出し、そのインスタンスを独自のRequirementチェックに渡します。
 
 ```csharp
 [Plugin("My Plugin")]
@@ -91,7 +93,7 @@ public class MyPlugin
 ```
 
 #### `Name`
-この `Name` プロパティは、`_requirements` または `_suggestions` 配列の内部に格納されるものです。ChroMapper で検出する必要のある Mod の名前と一致することを確認してください。
+この `Name` プロパティは、譜面の`info.dat`の`_requirements` または `_suggestions` 配列の内部に格納されるものです。ChroMapper で検出する必要のある Mod の名前と一致することを確認してください。
 
 #### `IsRequiredOrSuggested`(必須または推奨)
 このメソッドは、マップと難易度情報を処理し、要件や提案を追加すべきかどうかを判断する。これは3つの値を持つ列挙型である`RequirementType`を返します:
