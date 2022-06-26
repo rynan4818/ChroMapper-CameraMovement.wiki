@@ -1,26 +1,26 @@
 オリジナル
 - https://github.com/Caeden117/ChroMapper/blob/master/PLUGINS.md
 
-# Plugin Guide
+# プラグインガイド
 
-ChroMapper has it's own included basic Plugin loader, and can load plugins from the `Plugins` folder at the root of it's directory.
+ChroMapper には、基本的なプラグインローダーが含まれており、ディレクトリのルートにある `Plugins` フォルダからプラグインをロードすることができます。
 
-These Plugins can be used to add more functionality to the editor, or perhaps customize and edit the look and feel of the program, or to simply develop code that would not make sense to be contained to a separate fork of ChroMapper.
+プラグインは、エディターの機能追加、プログラムのカスタマイズ、ルック＆フィールの編集、あるいは、ChroMapperの別のフォークに含まれることが意味をなさないようなコードを開発するために使用することができます。
 
-## Plugin Project Setup
-* In Visual Studio, create a new Class Library that targets .NET Framework. .NET Standard and .NET Core are untested, use at your own risk.
-* Add a reference to the core ChroMapper file, `Main.dll`. It can be found in the `ChroMapper_Data/Managed` folder.
-* Add references to any other ChroMapper or Unity library you may need. These can also be found in the `ChroMapper_Data/Managed` folder:
-    * `UnityEngine.CoreModule.dll` - The core of Unity. Reference this if you need access to the Unity engine.
-    * `UnityEngine.UI.dll` - Unity's UI system. Reference this if you want to create custom UI.
-    * `Unity.TextMeshPro.dll` - The text system used by ChroMapper.
-    * `Unity.InputSystem.dll` - The new Input System, heavily used by ChroMapper.
-    * `UnityEngine.InputLegacyModule.dll` - The legacy Input System, which is a bit simpler to use.
-    * `FileBrowser.dll` - The cross-platform File Browser system used by ChroMapper.
-    * `Intersections.dll` - ChroMapper's custom made, fast raycasting system.
-    * `Plugins.dll` - Contains ChroMapper's JSON library, if you don't want to import your own.
-* Create a class that ChroMapper will load that looks like the example below.
-* Build your project, and put the built `.dll` file into your `Plugins` folder.
+## プラグインプロジェクトのセットアップ方法
+* Visual Studioで、.NET Frameworkを対象としたクラスライブラリを新規に作成します。.NET Standardと.NET Coreは未検証ですので、ご自身の責任でご利用ください。
+* ChroMapper のコアファイルである `Main.dll` への参照を追加します。これは、`ChroMapper_Data/Managed`フォルダに格納されています。
+* その他、必要な ChroMapper や Unity のライブラリへの参照を追加します。これらは `ChroMapper_Data/Managed` フォルダにあります:
+    * `UnityEngine.CoreModule.dll` - Unityのコアとなる部分です。Unityエンジンにアクセスする必要がある場合に参照します。
+    * `UnityEngine.UI.dll` - UnityのUIシステムです。カスタムUIを作成する場合はこちらを参考にしてください。
+    * `Unity.TextMeshPro.dll` - ChroMapperが使用するテキストシステムです。
+    * `Unity.InputSystem.dll` - ChroMapperで多用される新入力システム。
+    * `UnityEngine.InputLegacyModule.dll` - もう少しシンプルに使える「旧入力システム」。
+    * `FileBrowser.dll` - ChroMapperが使用するクロスプラットフォームのFile Browserシステム。
+    * `Intersections.dll` - ChroMapper'S製作、高速レイキャスティングシステム。
+    * `Plugins.dll` - ChroMapper の JSON ライブラリが含まれています。
+* ChroMapper が読み込む、以下の例のようなクラスを作成します。
+* プロジェクトをビルドし、ビルドした `.dll` ファイルを `Plugins` フォルダに配置します。
 
 ```csharp
 [Plugin("Plugin Name")]
@@ -40,16 +40,16 @@ public class Plugin
 }
 ```
 
-For now the plugin interface is very barebones, it may be expanded upon in the future.
+今のところ、プラグインのインターフェースは非常に素っ気ないものですが、将来的には拡張されるかもしれません。
 
-## ExtensionButtons
-You can register your own buttons to appear on the in editor right side pop out panel. You should do this in your plugin's, `Init` function or some time before the editor scene starts.
+## ExtensionButtons（拡張ボタン）
+イン・エディタの右側ポップアウト・パネルに表示する独自のボタンを登録することができます。これは、プラグインの `Init` 関数か、エディターシーンが始まる前に行う必要があります。
 
-To register a button simply call
+ボタンを登録するには、次のように呼び出します。
 ```csharp
 ExtensionButton button = ExtensionButtons.AddButton(iconSprite, "This is the tooltip", OnButtonClick);
 ```
-AddButton returns an `ExtensionButton` which you can use if you wish to change the buttons properties after you've registered it.
+AddButton は `ExtensionButton` を返します。これは、登録した後にボタンのプロパティを変更したい場合に使用します。
 
 ## Requirement Checks(要件チェック)
 ChroMapper `0.7.386`で、マップの要件と提案のための新しいモジュールシステムが追加されました。この新しいシステムにより、外部プラグインは、マップが特定のMODや機能を提案したり、要求したりするための独自のチェックを登録することができるようになりました。
@@ -99,16 +99,16 @@ public class MyPlugin
 - `RequirementType.Suggestion`: これが返された場合、ChroMapperは、難易度の提案として、Nameプロパティを追加します。
 - `RequirementType.None`: これが返された場合、ChroMapperは何も行いません。これは、ほとんどの場合、デフォルト値として設定する必要があります。
 
-## Legal
+## 法的事項
 
-Some users might be thinking: What about GPLv2? Wouldn't these plugins be forced to be distributed and released under GPLv2?
+あるユーザはこう思うかもしれません: GPLv2についてはどうでしょうか? これらのプラグインはGPLv2で配布、リリースされることを余儀なくされるのではないでしょうか?
 
-After carefully reviewing the GPLv2 license, I have decided that these plugins would fall under this clause:
+GPLv2ライセンスを注意深く検討した結果、これらのプラグインはこの条項に該当すると判断しました。:
 
 ```
-If identifiable sections of that work are not derived from the Program, and can be reasonably considered independent and separate works in themselves, then this License, and its terms, do not apply to those sections when you distribute them as separate works.
+もしその作品の特定できる部分が『プログラム』から派生したものではなく、それ自体が独立した別個の作品であると合理的に考えられるならば、あなたがそれらを別個の作品として頒布するとき、この契約書とその条件はそれらの部分には適用されない。
 ```
 
-Essentially: No, GPLv2's infamous "viral" effect will not apply to plugins you create for ChroMapper.
+原則として: GPLv2 の悪名高い「感染」効果は、ChroMapper 用に作成したプラグインには適用されません。
 
-In a little more detail: I will not consider plugins for ChroMapper to be derived from it, and will instead consider them as independent and separate works, thereby making GPLv2 not apply Sections 2 and 3, which talks about making source code and modifications available under the same license.
+もう少し詳しく言うと: 私はChroMapperのプラグインを派生したものとは考えず、独立した別の作品と考えます。そのため、GPLv2には、ソースコードと改変を同一のライセンスで利用可能にすることについて述べている第2条と第3条が適用されません。
