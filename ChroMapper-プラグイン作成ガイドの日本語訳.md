@@ -95,8 +95,8 @@ public class MyPlugin
 
 #### `IsRequiredOrSuggested`(必須または推奨)
 このメソッドは、マップと難易度情報を処理し、要件や提案を追加すべきかどうかを判断する。これは3つの値を持つ列挙型である`RequirementType`を返します:
-- `RequirementType.Requirement`: これが返された場合、ChroMapperはNameプロパティをその難易度の要件として追加します。
-- `RequirementType.Suggestion`: これが返された場合、ChroMapperは、難易度の提案として、Nameプロパティを追加します。
+- `RequirementType.Requirement`: これが返された場合、ChroMapperはNameプロパティをその難易度の必須の要件として追加します。
+- `RequirementType.Suggestion`: これが返された場合、ChroMapperは、難易度の推奨の提案として、Nameプロパティを追加します。
 - `RequirementType.None`: これが返された場合、ChroMapperは何も行いません。これは、ほとんどの場合、デフォルト値として設定する必要があります。
 
 ## 法的事項
