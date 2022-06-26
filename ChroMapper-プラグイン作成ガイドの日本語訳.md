@@ -1,3 +1,6 @@
+オリジナル
+- https://github.com/Caeden117/ChroMapper/blob/master/PLUGINS.md
+
 # Plugin Guide
 
 ChroMapper has it's own included basic Plugin loader, and can load plugins from the `Plugins` folder at the root of it's directory.
